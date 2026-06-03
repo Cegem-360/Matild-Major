@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matildi Lovas Major — Lovarda Dunaföldvár</title>
+
+<meta name="ext-resource-dependency" content="images/hero.mp4" data-resource-id="heroVideo" />
+<meta name="ext-resource-dependency" content="images/bay-horse-flowers.webp" data-resource-id="bayHorseFlowers" />
+<meta name="ext-resource-dependency" content="images/horse-grazing.webp" data-resource-id="horseGrazing" />
+<meta name="ext-resource-dependency" content="images/girl-tender-moment.webp" data-resource-id="girlTender" />
+<meta name="ext-resource-dependency" content="images/horsewoman-helmet.webp" data-resource-id="horsewomanHelmet" />
+<meta name="ext-resource-dependency" content="images/horse-black-stable.webp" data-resource-id="horseBlackStable" />
+<meta name="ext-resource-dependency" content="images/girl-rider-arena.webp" data-resource-id="girlRiderArena" />
+<meta name="ext-resource-dependency" content="images/horse-colt-eating.webp" data-resource-id="horseColt" />
+<meta name="ext-resource-dependency" content="images/horse-field-andalusian.webp" data-resource-id="horseFieldAndalusian" />
+<meta name="ext-resource-dependency" content="images/horse-portrait-meadow.webp" data-resource-id="horsePortraitMeadow" />
+<meta name="ext-resource-dependency" content="images/horse-majestic-portrait.webp" data-resource-id="horseMajestic" />
+<meta name="ext-resource-dependency" content="images/cegem360-logo.png" data-resource-id="cegemLogo" />
+<meta name="ext-resource-dependency" content="images/logo-mark.png" data-resource-id="logoMark" />
+<meta name="ext-resource-dependency" content="images/mozgas-1.webp" data-resource-id="mozgas1" />
+<meta name="ext-resource-dependency" content="images/mozgas-2.webp" data-resource-id="mozgas2" />
+<meta name="ext-resource-dependency" content="images/mozgas-3.webp" data-resource-id="mozgas3" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<template id="__bundler_thumbnail" data-bg-color="#1a1714">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1a1714"/>
+    <g transform="translate(600 400)" fill="none" stroke="#d9c9a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-180 80 C -160 -40, -100 -80, -40 -60 C 20 -40, 40 0, 80 -20 C 120 -40, 160 -20, 180 40" />
+      <circle cx="0" cy="0" r="220" stroke-opacity="0.25"/>
+    </g>
+    <text x="600" y="640" text-anchor="middle" fill="#d9c9a8" font-family="Georgia, serif" font-style="italic" font-size="56">Matildi Lovas Major</text>
+  </svg>
+</template>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="page-home.jsx"></script>
+<script type="text/babel" src="page-services.jsx"></script>
+<script type="text/babel" src="page-about-contact.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+function App() {
+  const [page, setPage] = useState("home");
+
+  useEffect(() => {
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }, [page]);
+
+  const transparent = page === "home";
+
+  let content;
+  switch (page) {
+    case "home":             content = <HomePage setPage={setPage}/>; break;
+    case "service-coaching": content = <ServiceCoaching setPage={setPage}/>; break;
+    case "service-mozgas":   content = <ServiceMozgas setPage={setPage}/>; break;
+    case "service-bertartas":content = <ServiceBertartas setPage={setPage}/>; break;
+    case "service-sport":    content = <ServiceSport setPage={setPage}/>; break;
+    case "about":            content = <AboutPage setPage={setPage}/>; break;
+    case "contact":          content = <ContactPage/>; break;
+    default:                 content = <HomePage setPage={setPage}/>;
+  }
+
+  return (
+    <>
+      <Nav page={page} setPage={setPage} transparent={transparent}/>
+      <main key={page}>{content}</main>
+      <Footer setPage={setPage}/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
